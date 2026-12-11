@@ -394,6 +394,8 @@ export const products: Product[] = [
 // Explicit totals verified against each Payt offer. Do not infer kit discounts.
 export const price = (p: Product, q: Quantity) =>
   q === 1 ? p.basePrice : q === 3 ? (p.price3 ?? null) : (p.price6 ?? null);
+/** DalFlore has no checkout links yet: purchase buttons read "Disponível em breve" until this is true. */
+export const salesOpen = false;
 export const checkoutUrl = (p: Product, q: Quantity) =>
   p.checkout?.[q]
     ? `https://checkout.payt.com.br/${p.checkout[q]}?split=12`

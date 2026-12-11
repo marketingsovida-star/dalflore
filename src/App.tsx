@@ -33,6 +33,7 @@ import {
   asset,
   brl,
   checkoutUrl,
+  salesOpen,
   contactUrl,
   refundMessage,
   price,
@@ -211,10 +212,12 @@ function ProductCard({
           >
             Consultar no WhatsApp <ArrowUpRight size={15} />
           </a>
-        ) : (
+        ) : salesOpen ? (
           <button className="button buy" onClick={() => add(p, quantity)}>
             Adicionar ao carrinho <ShoppingBag size={15} />
           </button>
+        ) : (
+          <button className="button buy" disabled>Disponível em breve</button>
         )}
         <div className="payments" aria-label="Pix e cartão de crédito">
           <span>PIX</span>
@@ -548,10 +551,12 @@ function ProductDetail({
             >
               Consultar disponibilidade <ArrowUpRight size={18} />
             </a>
-          ) : (
+          ) : salesOpen ? (
             <button className="button" onClick={() => add(p, q)}>
               Adicionar ao carrinho <ShoppingBag size={17} />
             </button>
+          ) : (
+            <button className="button" disabled>Disponível em breve</button>
           )}
         </div>
       </div>
@@ -868,14 +873,14 @@ export default function App() {
             <a href="#duvidas">Dúvidas</a>
           </nav>
           <div className="header-actions">
-            <button
+            {salesOpen && <button
               className="icon-button cart-icon"
               aria-label={`Abrir carrinho${count ? `, ${count} frascos` : ""}`}
               onClick={() => setModal({ kind: "cart" })}
             >
               <ShoppingBag size={24} />
               {count > 0 && <span>{count}</span>}
-            </button>
+            </button>}
             <a
               className="icon-button support-icon"
               aria-label="Falar com o atendimento"
